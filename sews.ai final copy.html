@@ -989,7 +989,122 @@ h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.05;letter-spacing:-.055em}h1{font-siz
  .demo-case-choice button::after,.demo-case-industry,.demo-case-description { transition:none; }
  .demo-case-message[data-enter],[data-mode=voice][data-playing] .demo-case-meter i { animation:none; }
 }
-</style></head><body>
+</style>
+</style><style>
+.voice-capabilities {
+  background: radial-gradient(ellipse at 86% 0%, #183b32, transparent 55%), var(--dark);
+  color: var(--light);
+  padding: clamp(52px, 8vw, 100px) 0;
+}
+.voice-capabilities__header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+.voice-capabilities__header h2 { max-width: 19ch; }
+.voice-capabilities__header em { color: var(--mint); font-family: Georgia, serif; font-weight: 400; }
+.voice-capabilities__control {
+  flex: none;
+  background: transparent;
+  color: var(--mint);
+  border: 1px solid #527165;
+  border-radius: 99px;
+  padding: 8px 14px;
+  font-size: .8rem;
+}
+.voice-capabilities__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.voice-capabilities__card {
+  grid-column: span 2;
+  min-height: 223px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  border-radius: 19px;
+  border: 1px solid #36584e;
+  background: linear-gradient(155deg, #1b3b34, #102b28 75%);
+  padding: clamp(16px, 2.5vw, 26px);
+  min-width: 0;
+}
+.voice-capabilities__wide { grid-column: span 4; }
+.voice-capabilities__card h3 { font-size: 1.25rem; letter-spacing: -.028em; }
+.voice-capabilities__card p { color: #c4dbce; font-size: .9rem; }
+.voice-capabilities__sample { margin-top: auto; padding-top: 14px; }
+.voice-capabilities__wave-row { display: grid; grid-template-columns: 3rem 1fr; gap: 12px; align-items: center; }
+.voice-capabilities__wave-row + .voice-capabilities__wave-row { margin-top: 4px; }
+.voice-capabilities__wave-label { font-size: .73rem; color: #d2e8db; }
+.voice-capabilities__wave { height: 36px; display: flex; align-items: center; gap: 2px; }
+.voice-capabilities__bar {
+  flex: 1;
+  height: 86%;
+  border-radius: 3px;
+  background: var(--mint);
+  transform: scaleY(.095);
+  animation: sews-voice-bars 4.8s ease-in-out infinite both;
+  animation-delay: var(--voice-delay);
+}
+.voice-capabilities__wave--caller .voice-capabilities__bar { background: #d0ddd6; }
+@keyframes sews-voice-bars {
+  0%, 8%, 42%, 100% { transform: scaleY(.095); }
+  13%, 30% { transform: scaleY(var(--voice-amplitude)); }
+  22%, 35% { transform: scaleY(.27); }
+}
+.voice-capabilities__greeting { display: block; color: var(--mint); font: italic clamp(2.3rem, 5vw, 4rem)/1.2 Georgia, serif; }
+.voice-capabilities__console {
+  padding: 13px;
+  background: #0c2424;
+  border-radius: 11px;
+  color: var(--mint);
+  font: .8rem/1.55 ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+.voice-capabilities__console small { display: block; color: #c4dbce; margin-top: 3px; }
+.voice-capabilities__steps { display: grid; gap: 8px; list-style: none; margin-bottom: 0; padding-left: 0; font-size: .85rem; }
+.voice-capabilities__steps li { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.voice-capabilities__steps li::after {
+  content: '✓';
+  text-align: center;
+  color: var(--dark);
+  background: var(--mint);
+  border-radius: 50%;
+  width: 19px;
+  height: 19px;
+  flex: none;
+  animation: sews-voice-check 4.8s ease-in-out infinite;
+  animation-delay: var(--voice-step);
+}
+@keyframes sews-voice-check { 0%, 30%, 100% { opacity: .45; } 50%, 80% { opacity: 1; } }
+.voice-capabilities__chart { display: flex; align-items: end; gap: 5px; height: 66px; }
+.voice-capabilities__chart span {
+  background: linear-gradient(var(--mint), #3a735e);
+  flex: 1;
+  height: var(--voice-height);
+  border-radius: 4px 4px 0 0;
+  transform-origin: bottom;
+  animation: sews-voice-chart 4.8s ease-in-out infinite;
+  animation-delay: var(--voice-step);
+}
+@keyframes sews-voice-chart { 0%, 100% { transform: scaleY(.6); } 35%, 74% { transform: scaleY(1); } }
+.voice-capabilities__caption { display: block; margin-top: 5px; color: #c4dbce; font-size: .75rem; }
+.voice-capabilities[data-paused] *, .voice-capabilities[data-paused] .voice-capabilities__steps li::after { animation-play-state: paused; }
+@media (max-width: 820px) {
+  .voice-capabilities__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .voice-capabilities__card { grid-column: auto; }
+  .voice-capabilities__wide { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .voice-capabilities__header { align-items: flex-start; flex-direction: column; }
+  .voice-capabilities__grid { grid-template-columns: 1fr; }
+  .voice-capabilities__card { min-height: 180px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .voice-capabilities *, .voice-capabilities__steps li::after { animation: none; }
+  .voice-capabilities__bar { transform: scaleY(var(--voice-amplitude)); }
+  .voice-capabilities__control { display: none; }
+}
+</style>
+</head><body>
 <!-- ===================== SEWS NAV BAR (owner: Bhanu) =====================
      Self-contained: every class/id starts with "sn-" so it cannot clash with other sections.
      Parts: CSS (this <style>), markup (#sn-root), script (bottom of this block).
@@ -1701,6 +1816,51 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest('#sn-root .
   </div>
  </div>
 </section>
+<section class="voice-capabilities" id="voice-capabilities" aria-labelledby="voice-capabilities-title">
+ <div class="wrap">
+  <div class="voice-capabilities__header">
+   <h2 id="voice-capabilities-title">What happens on a <em>SEWS.AI call</em></h2>
+   <button type="button" class="voice-capabilities__control" hidden>Pause animations</button>
+  </div>
+  <div class="voice-capabilities__grid">
+   <article class="voice-capabilities__card voice-capabilities__wide">
+    <h3>Take turns naturally</h3>
+    <p>See how a caller can jump in with a question and the conversation can pick up from there.</p>
+    <div class="voice-capabilities__sample" aria-hidden="true">
+     <div class="voice-capabilities__wave-row"><span class="voice-capabilities__wave-label">SEWS.AI</span><div class="voice-capabilities__wave"></div></div>
+     <div class="voice-capabilities__wave-row"><span class="voice-capabilities__wave-label">Caller</span><div class="voice-capabilities__wave voice-capabilities__wave--caller"></div></div>
+    </div>
+   </article>
+   <article class="voice-capabilities__card">
+    <h3>Switch languages mid-call</h3>
+    <p>SEWS.AI supports 11+ languages and can follow when the caller switches languages.</p>
+    <div class="voice-capabilities__sample"><span class="voice-capabilities__greeting" aria-hidden="true" lang="en">Hello</span></div>
+   </article>
+   <article class="voice-capabilities__card">
+    <h3>Take action during the call</h3>
+    <p>Turn a caller’s request into a pickup order, as shown in the demo above.</p>
+    <div class="voice-capabilities__sample"><div class="voice-capabilities__console"><span data-voice-action>Pickup order confirmed</span><small data-voice-detail>Example order</small></div></div>
+   </article>
+   <article class="voice-capabilities__card">
+    <h3>Hand off with context</h3>
+    <p>Give your team the details they need to continue the conversation.</p>
+    <ul class="voice-capabilities__sample voice-capabilities__steps">
+     <li style="--voice-step:0s">Capture the request</li>
+     <li style="--voice-step:.35s">Summarize the call</li>
+     <li style="--voice-step:.7s">Pass it to your team</li>
+    </ul>
+   </article>
+   <article class="voice-capabilities__card">
+    <h3>Review call activity</h3>
+    <p>See what call trends can look like across a week.</p>
+    <div class="voice-capabilities__sample">
+     <div class="voice-capabilities__chart" aria-hidden="true"></div>
+     <small class="voice-capabilities__caption">Illustrative weekly call volume</small>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
 <section class="metrics-section" id="metrics" aria-labelledby="metrics-title">
  <div class="wrap">
   <h2 id="metrics-title">SEWS.AI by the numbers</h2>
@@ -2328,6 +2488,79 @@ window.setInterval(() => {
  } else {
   window.addEventListener("resize", paintDots);
  }
+})();
+</script>
+<script>
+(() => {
+  const section = document.querySelector('#voice-capabilities');
+  const control = section.querySelector('button');
+  const greeting = section.querySelector('.voice-capabilities__greeting');
+  const action = section.querySelector('[data-voice-action]');
+  const detail = section.querySelector('[data-voice-detail]');
+  const chart = section.querySelector('.voice-capabilities__chart');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const greetings = [['Hello', 'en'], ['नमस्ते', 'hi'], ['Hola', 'es'], ['Bonjour', 'fr'], ['Hallo', 'de']];
+  const orderSteps = [
+    ['Pickup requested', 'Example order'],
+    ['Order details captured', 'One lunch combo'],
+    ['Pickup order confirmed', 'Ready at 12:30 pm']
+  ];
+  let frame = 0;
+  let timer = null;
+  let onScreen = true;
+  let paused = false;
+
+  section.querySelectorAll('.voice-capabilities__wave').forEach((wave, row) => {
+    for (let index = 0; index < 48; index += 1) {
+      const bar = document.createElement('span');
+      const amplitude = .17 + .72 * Math.abs(Math.sin(index * .57) * Math.cos(index * .21));
+      bar.className = 'voice-capabilities__bar';
+      bar.style.setProperty('--voice-amplitude', amplitude.toFixed(2));
+      bar.style.setProperty('--voice-delay', `${row * 2.15 - index * .031}s`);
+      wave.append(bar);
+    }
+  });
+
+  [30, 46, 39, 60, 55, 78, 91].forEach((height, index) => {
+    const bar = document.createElement('span');
+    bar.style.setProperty('--voice-height', `${height}%`);
+    bar.style.setProperty('--voice-step', `${index * .12}s`);
+    chart.append(bar);
+  });
+
+  function updateAnimation() {
+    clearInterval(timer);
+    const running = onScreen && !paused && !reduceMotion.matches;
+    section.toggleAttribute('data-paused', !running);
+    control.textContent = paused ? 'Resume animations' : 'Pause animations';
+    if (running) {
+      timer = setInterval(() => {
+        frame += 1;
+        const [word, language] = greetings[frame % greetings.length];
+        const [step, description] = orderSteps[frame % orderSteps.length];
+        greeting.textContent = word;
+        greeting.lang = language;
+        action.textContent = step;
+        detail.textContent = description;
+      }, 1800);
+    }
+  }
+
+  control.hidden = false;
+  control.addEventListener('click', () => {
+    paused = !paused;
+    updateAnimation();
+  });
+  reduceMotion.addEventListener('change', updateAnimation);
+  if ('IntersectionObserver' in window) {
+    onScreen = false;
+    const visibility = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      updateAnimation();
+    });
+    visibility.observe(section);
+  }
+  updateAnimation();
 })();
 </script>
 </body></html>
