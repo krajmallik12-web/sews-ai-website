@@ -1178,6 +1178,12 @@ html{scroll-padding-top:96px}
 #sn-panel.sn-on .sn-pane.sn-on .sn-h,#sn-panel.sn-on .sn-pane.sn-on .sn-l,#sn-panel.sn-on .sn-pane.sn-on .sn-more{animation:sn-cas .42s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 35ms + 60ms)}
 @keyframes sn-cas{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#sn-root .sn-h,#sn-root .sn-l,#sn-root .sn-more{opacity:1}}
+/* ===== SPUR-STYLE: no box at rest; boxed card on hover / menu open / scroll; dropdown as separate card ===== */
+#sn-bar{background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none;transition:background .35s,border-color .35s,box-shadow .35s,backdrop-filter .35s,height .35s,top .35s}
+#sn-bar:hover,#sn-bar.sn-open,#sn-bar.sn-compact{background:rgba(12,36,36,.94);border-color:rgba(165,240,197,.18);box-shadow:0 12px 34px rgba(0,0,0,.35);backdrop-filter:blur(16px)}
+#sn-bar.sn-open{border-radius:18px;border-bottom-color:rgba(165,240,197,.18)}
+#sn-panel{border-radius:18px;border:1px solid rgba(165,240,197,.18);transform:translateY(-8px)}
+#sn-panel.sn-on{transform:none}
 </style>
 <div id="sn-root">
 <div id="sn-prog"></div>
@@ -1216,7 +1222,7 @@ const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
 const bar=q('#sn-bar'),panel=q('#sn-panel'),pill=q('#sn-pill'),bd=q('#sn-backdrop'),items=qa('#sn-items .sn-ni[data-m]');
 const order=['products','integrations','features','industries','resources'],panes={};qa('#sn-panel .sn-pane').forEach(p=>panes[p.dataset.p]=p);
 let cur=null,tOpen,tClose;
-function place(){const ni=q('#sn-items').getBoundingClientRect(),nb=bar.getBoundingClientRect();panel.style.top=(nb.bottom-1)+'px';panel.style.left=nb.left+'px';panel.style.width=nb.width+'px';panel.style.setProperty('--sn-indent',(ni.left-nb.left+12)+'px')}
+function place(){const ni=q('#sn-items').getBoundingClientRect(),nb=bar.getBoundingClientRect();panel.style.top=(nb.bottom+10)+'px';panel.style.left=nb.left+'px';panel.style.width=nb.width+'px';panel.style.setProperty('--sn-indent',(ni.left-nb.left+12)+'px')}
 function open(m){if(innerWidth<=1260)return;clearTimeout(tClose);const prev=cur;cur=m;place();const p=panes[m],w=bar.offsetWidth,h=p.offsetHeight,dir=prev?(order.indexOf(m)>order.indexOf(prev)?1:-1):0;
  Object.entries(panes).forEach(([k,el])=>{if(k===m){if(prev&&prev!==m){el.style.transition='none';el.style.transform=`translateX(${60*dir}px)`;el.offsetWidth;el.style.transition=''}el.classList.add('sn-on')}else{if(k===prev)el.style.transform=`translateX(${-60*dir}px)`;el.classList.remove('sn-on')}});
  if(!prev){panel.style.transition='none';panel.style.width=w+'px';panel.style.height=h+'px';panel.offsetWidth;panel.style.transition=''}else{panel.style.width=w+'px';panel.style.height=h+'px'}
